@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>廠務英文單字卡 | Facility Engineering Flashcards</title>
+  <style>
+    /* ==========================================================================
+       設計系統與 CSS 變數 (現代工程風、高對比、手機端友善大按鈕)
+       ========================================================================== */
+    :root {
+      --bg-body: #eef2f6;
+      --bg-surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #0284c7;        /* 工程藍 */
+      --primary-hover: #0369a1;
+      --primary-soft: #e0f2fe;
+      --accent: #0d9488;         /* 科技青 */
+      --accent-soft: #ccfbf1;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --warning-text: #92400e;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 20px 35px -8px rgba(15, 23, 42, 0.16);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       可關閉手機端提示列
+       ========================================================================== */
+    .browser-tip {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+      border-bottom: 1px solid var(--warning-border);
+      font-size: 0.82rem;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      line-height: 1.4;
+    }
+
+    .browser-tip-text {
+      flex: 1;
+      max-width: 960px;
+      text-align: center;
+    }
+
+    .browser-tip-close {
+      background: transparent;
+      border: none;
+      color: var(--warning-text);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 8px;
+      border-radius: 6px;
+      opacity: 0.75;
+    }
+
+    .browser-tip-close:hover {
+      opacity: 1;
+      background: rgba(146, 64, 14, 0.1);
+    }
+
+    .browser-tip.hidden {
+      display: none;
+    }
+
+    /* ==========================================================================
+       頂部深藍灰標題列
+       ========================================================================== */
+    header.app-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--primary);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+    }
+
+    .brand h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    /* 控制列 (語速 + 模式) */
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .segmented-control {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .segmented-btn {
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      padding: 7px 11px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .segmented-btn:hover {
+      color: #ffffff;
+    }
+
+    .segmented-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    /* ==========================================================================
+       主容器與分類篩選標籤列
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+      flex: 1;
+    }
+
+    .tabs-wrapper {
+      margin-bottom: 18px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+
+    .tabs-wrapper::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      min-width: max-content;
+    }
+
+    .tab-btn {
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+    }
+
+    .tab-count {
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      color: inherit;
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* ==========================================================================
+       翻面單字卡模式
+       ========================================================================== */
+    .flashcard-view {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .flashcard-view.hidden {
+      display: none;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bg-surface);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* 3D 翻面卡片 */
+    .card-scene {
+      width: 100%;
+      max-width: 680px;
+      min-height: 390px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 390px;
+      text-align: center;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .card-scene.is-flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-face.card-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+      border-color: #bae6fd;
+    }
+
+    .card-top-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .category-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .side-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-light);
+      letter-spacing: 0.04em;
+    }
+
+    .card-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 8px 0;
+    }
+
+    .term-en {
+      font-size: clamp(1.5rem, 5vw, 2.25rem);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .term-en.is-sentence {
+      font-size: clamp(1.18rem, 3.8vw, 1.6rem);
+      font-weight: 700;
+    }
+
+    .term-ipa {
+      font-family: var(--font-mono);
+      font-size: clamp(0.9rem, 3vw, 1.08rem);
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* 正面直接顯示中文意思 */
+    .term-zh-front {
+      font-size: clamp(1.15rem, 3.6vw, 1.45rem);
+      font-weight: 800;
+      color: #0369a1;
+      margin-top: 4px;
+    }
+
+    /* 背面標題與實務解釋 */
+    .term-en-sub {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .term-zh-back {
+      font-size: clamp(1.35rem, 4.2vw, 1.75rem);
+      font-weight: 800;
+      color: #0369a1;
+      line-height: 1.25;
+    }
+
+    .term-desc-box {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #bae6fd;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: left;
+      margin-top: 4px;
+    }
+
+    .term-desc-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .term-desc-text {
+      font-size: clamp(0.88rem, 2.8vw, 0.98rem);
+      color: var(--text-main);
+      line-height: 1.55;
+      font-weight: 500;
+    }
+
+    .card-bottom-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      gap: 10px;
+    }
+
+    .flip-hint {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+    }
+
+    /* 朗讀大按鈕 */
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 11px 20px;
+      min-height: 44px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.28);
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .speak-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .speak-btn:active {
+      transform: scale(0.95);
+    }
+
+    .speak-btn.speaking {
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.25);
+    }
+
+    .speak-btn.loading {
+      background: #475569;
+    }
+
+    /* 導航操作列 */
+    .card-actions {
+      width: 100%;
+      max-width: 680px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      padding: 14px 18px;
+      min-height: 52px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: var(--shadow-sm);
+      font-family: inherit;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .action-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .action-btn.primary {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .action-btn.primary:hover:not(:disabled) {
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       列表總覽模式
+       ========================================================================== */
+    .list-view {
+      display: none;
+    }
+
+    .list-view.active {
+      display: block;
+    }
+
+    .list-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .list-count-text {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .list-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .list-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .list-card-main {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .list-card-header {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .list-en {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .list-cat-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .list-ipa {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .list-zh {
+      font-size: 1.05rem;
+      color: #0369a1;
+      font-weight: 800;
+    }
+
+    .list-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      background: #f8fafc;
+      border-left: 3px solid var(--border-strong);
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+
+    .list-card .speak-btn {
+      width: 100%;
+    }
+
+    /* 輕量訊息提示框 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+
+    /* ==========================================================================
+       RWD 手機版適配
+       ========================================================================== */
+    @media (max-width: 640px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .header-controls {
+        justify-content: space-between;
+      }
+
+      .segmented-control {
+        flex: 1;
+        justify-content: center;
+      }
+
+      .segmented-btn {
+        flex: 1;
+        text-align: center;
+        padding: 7px 6px;
+      }
+
+      .card-scene {
+        min-height: 380px;
+      }
+
+      .card-inner {
+        height: 380px;
+      }
+
+      .card-face {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 頂部可關閉提示列 -->
+  <div class="browser-tip" id="browserTip" role="note">
+    <span class="browser-tip-text">
+      若在 LINE / FB 內開啟無聲，可點擊右下角『⋮』選擇『以預設瀏覽器開啟（Safari / Chrome）』
+    </span>
+    <button type="button" class="browser-tip-close" id="closeTipBtn" aria-label="關閉提示">&times;</button>
+  </div>
+
+  <!-- 頁首 -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>廠務英文單字卡</h1>
+          <p>雙層手機發音引擎・50 組必備單字與句型</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- 語速切換 (0.75x / 0.95x / 1.15x) -->
+        <div class="segmented-control" role="group" aria-label="語速切換">
+          <button type="button" class="segmented-btn" data-rate="0.75">0.75x</button>
+          <button type="button" class="segmented-btn active" data-rate="0.95">0.95x</button>
+          <button type="button" class="segmented-btn" data-rate="1.15">1.15x</button>
+        </div>
+        <!-- 視圖切換 -->
+        <div class="segmented-control" role="group" aria-label="瀏覽模式切換">
+          <button type="button" class="segmented-btn active" id="modeCardBtn">單字卡</button>
+          <button type="button" class="segmented-btn" id="modeListBtn">列表總覽</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="container">
+    <!-- 分類標籤列 (可橫向捲動) -->
+    <nav class="tabs-wrapper" aria-label="分類篩選">
+      <div class="tabs" id="categoryTabs"></div>
+    </nav>
+
+    <!-- 單字卡模式 -->
+    <section class="flashcard-view" id="flashcardView" aria-label="單字卡模式">
+      <div class="progress-bar-container">
+        <div class="progress-meta">
+          <span id="progressLabel">目前分類：全部</span>
+          <span id="progressText">1 / 50</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="card-scene" id="cardScene" role="button" tabindex="0" aria-label="單字卡，點擊翻面查看廠務實務解釋">
+        <div class="card-inner">
+          <!-- 正面：英文 + 音標 + 中文意思 + 朗讀按鈕 -->
+          <div class="card-face card-front">
+            <div class="card-top-bar">
+              <span class="category-badge" id="frontCategory">1. 電力系統</span>
+              <span class="side-badge">正面・點擊看詳解</span>
+            </div>
+            <div class="card-content">
+              <div class="term-en" id="frontEn">Transformer</div>
+              <div class="term-ipa" id="frontIpa">/trænsˈfɔːrmər/</div>
+              <div class="term-zh-front" id="frontZh">變壓器</div>
+            </div>
+            <div class="card-bottom-bar">
+              <span class="flip-hint">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"></path><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M3 22v-6h6"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path></svg>
+                點擊卡片翻面看說明
+              </span>
+              <button type="button" class="speak-btn" id="frontSpeakBtn" aria-label="朗讀英文發音">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+                <span class="btn-label">朗讀</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 背面：英文 + 中文意思 + 廠務實務解釋 + 朗讀按鈕 -->
+          <div class="card-face card-back">
+            <div class="card-top-bar">
+              <span class="category-badge" id="backCategory">1. 電力系統</span>
+              <span class="side-badge">背面・實務說明</span>
+            </div>
+            <div class="card-content">
+              <div class="term-en-sub" id="backEn">Transformer</div>
+              <div class="term-zh-back" id="backZh">變壓器</div>
+              <div class="term-desc-box">
+                <div class="term-desc-label">廠務實務解釋 / 用途說明</div>
+                <div class="term-desc-text" id="backDesc">利用電磁感應將高壓電轉換為適合廠內設備使用的低壓電（如 11.4kV 降為 380V/220V）。</div>
+              </div>
+            </div>
+            <div class="card-bottom-bar">
+              <span class="flip-hint">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"></path><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M3 22v-6h6"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path></svg>
+                點擊翻回正面
+              </span>
+              <button type="button" class="speak-btn" id="backSpeakBtn" aria-label="朗讀英文發音">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+                <span class="btn-label">朗讀</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 單手操作大按鈕 -->
+      <div class="card-actions">
+        <button type="button" class="action-btn" id="prevBtn">&lt; 上一張</button>
+        <button type="button" class="action-btn primary" id="nextBtn">下一張 &gt;</button>
+      </div>
+    </section>
+
+    <!-- 列表總覽模式 -->
+    <section class="list-view" id="listView" aria-label="列表總覽模式">
+      <div class="list-toolbar">
+        <div class="list-count-text" id="listCountText">全部：共 50 組</div>
+      </div>
+      <div class="list-grid" id="listGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>雙層發音機制：Web Speech API 優先，自動備援線上 TTS 音訊・可直接部署至 GitHub Pages</p>
+  </footer>
+
+  <!-- 輕量提示框 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 隱藏的共用 Audio 元素，用於備援 TTS 播放 -->
+  <audio id="fallbackAudio" preload="none"></audio>
+
+  <script>
+    // =========================================================================
+    // 1. 完整 50 組廠務英文資料庫 (含英文、IPA 音標、中文、廠務實務解釋)
+    // =========================================================================
+    const CATEGORIES = [
+      { id: 'all', label: '全部' },
+      { id: 'power', label: '1. 電力系統' },
+      { id: 'hvac', label: '2. 空調冰水系統' },
+      { id: 'water', label: '3. 給排水及消防' },
+      { id: 'mgmt', label: '4. 廠務管理' },
+      { id: 'sentence', label: '5. 實用工作句型' }
+    ];
+
+    const VOCAB_DATA = [
+      // 【1. 電力系統 (10)】
+      {
+        cat: 'power',
+        catLabel: '1. 電力系統',
+        en: 'Transformer',
+        ipa: '/trænsˈfɔːrmər/',
+        zh: '變壓器',
+        desc: '利用電磁感應將高壓電轉換為適合廠內設備使用的低壓電（如 11.4kV 降為 380V/220V）。'
+      },
+      {
+        cat: 'power',
+        catLabel: '1. 電力系統',
+        en: 'Circuit breaker',
+        ipa: '/ˈsɜːrkɪt ˈbreɪkər/',
+        zh: '斷路器',
+        desc: '當電路發生過載或短路時自動切斷電源，保護線路與設備免於燒毀（如 NFB、ACB）。'
+      },
+      {
+        cat: 'power',
+        catLabel: '1. 電力系統',
+        en: 'Protection relay',
+        ipa: '/prəˈtɛkʃən ˈriːleɪ/',
+        zh: '保護電驛',
+        desc: '偵測電力系統異常（過電流、接地、欠壓等），並發出訊號令斷路器跳脫的保護裝置。'
+      },
+      {
+        cat: 'power',
+        catLabel: '1. 電力系統',
+        en: 'Switchgear',
+        ipa: '/ˈswɪtʃɡɪər/',
+        zh: '開關設備',
+        desc: '集中安裝斷路器、匯流排、電驛與儀表的金屬封閉配電盤，用於控制與保護電力分配。'
+      },
+      {
+        cat: 'power',
+        catLabel: '1. 電力系統',
+        en: 'Voltage',
+        ipa: '/ˈvoʊltɪdʒ/',
+        zh: '電壓',
+        desc: '推動電流流動的電位差，單位為伏特（V）；廠務常見如 380V 三相、220V 與 110V。'
+      },
+      {
+        cat: 'power',
+        catLabel: '1. 電力系統',
+        en: 'Current',
+        ipa: '/ˈkɜːrənt/',
+        zh: '電流',
+        desc: '電荷流動的速率，單位為安培（A）；常以鉤表量測來判斷馬達或負載是否過載。'
+      },
+      {
+        cat: 'power',
+        catLabel: '1. 電力系統',
+        en: 'Grounding',
+        ipa: '/ˈɡraʊndɪŋ/',
+        zh: '接地',
+        desc: '將設備外殼或系統中性點連接至大地，防止漏電感電並導引異常電流保護人員與設備。'
+      },
+      {
+        cat: 'power',
+        catLabel: '1. 電力系統',
+        en: 'Power factor',
+        ipa: '/ˈpaʊər ˈfæktər/',
+        zh: '功率因數',
+        desc: '有效功率與視在功率的比值（PF）；台電要求維持 80% 以上，過低會產生電費罰款。'
+      },
+      {
+        cat: 'power',
+        catLabel: '1. 電力系統',
+        en: 'Capacitor bank',
+        ipa: '/kəˈpæsɪtər bæŋk/',
+        zh: '電容器組',
+        desc: '並聯於配電系統中提供虛功補償，用來提高功率因數、減少線路損失與電費支出。'
+      },
+      {
+        cat: 'power',
+        catLabel: '1. 電力系統',
+        en: 'Electrical panel',
+        ipa: '/ɪˈlɛktrɪkəl ˈpænəl/',
+        zh: '電氣盤',
+        desc: '內含斷路器、接觸器與控制元件的配電箱或控制盤，負責分配與控制各區電源。'
+      },
+
+      // 【2. 空調冰水系統 (10)】
+      {
+        cat: 'hvac',
+        catLabel: '2. 空調冰水系統',
+        en: 'Chiller',
+        ipa: '/ˈtʃɪlər/',
+        zh: '冰水主機',
+        desc: '空調系統核心設備，透過壓縮機與冷媒循環將冰水降溫（常見出水 7°C）供應廠區空調。'
+      },
+      {
+        cat: 'hvac',
+        catLabel: '2. 空調冰水系統',
+        en: 'Cooling tower',
+        ipa: '/ˈkuːlɪŋ ˈtaʊər/',
+        zh: '冷卻水塔',
+        desc: '利用水蒸發散熱原理，將冰水主機冷凝器排出的熱冷卻水降溫後再循環使用。'
+      },
+      {
+        cat: 'hvac',
+        catLabel: '2. 空調冰水系統',
+        en: 'Chilled water pump',
+        ipa: '/tʃɪld ˈwɔːtər pʌmp/',
+        zh: '冰水泵',
+        desc: '負責將冰水主機製出的冰水加壓輸送至各樓層空調箱（AHU）與小型送風機（FCU）。'
+      },
+      {
+        cat: 'hvac',
+        catLabel: '2. 空調冰水系統',
+        en: 'Condenser',
+        ipa: '/kənˈdɛnsər/',
+        zh: '冷凝器',
+        desc: '將高溫高壓氣態冷媒冷卻凝結為液態的熱交換器，負責將系統熱量排至冷卻水或空氣中。'
+      },
+      {
+        cat: 'hvac',
+        catLabel: '2. 空調冰水系統',
+        en: 'Evaporator',
+        ipa: '/ɪˈvæpəreɪtər/',
+        zh: '蒸發器',
+        desc: '低壓液態冷媒在此吸熱蒸發為氣態，同時帶走冰水熱量使其降溫的熱交換器。'
+      },
+      {
+        cat: 'hvac',
+        catLabel: '2. 空調冰水系統',
+        en: 'Air handling unit',
+        ipa: '/ɛr ˈhændlɪŋ ˈjuːnɪt/',
+        zh: '空調箱',
+        desc: '簡稱 AHU，內含濾網、盤管與風機，負責處理空氣的溫濕度、過濾與送風循環。'
+      },
+      {
+        cat: 'hvac',
+        catLabel: '2. 空調冰水系統',
+        en: 'Cooling coil',
+        ipa: '/ˈkuːlɪŋ kɔɪl/',
+        zh: '冷卻盤管',
+        desc: '空調箱內流通冰水的銅管鋁鰭片熱交換器，空氣流經時可降溫並進行除濕。'
+      },
+      {
+        cat: 'hvac',
+        catLabel: '2. 空調冰水系統',
+        en: 'Refrigerant',
+        ipa: '/rɪˈfrɪdʒərənt/',
+        zh: '冷媒',
+        desc: '在冷凍空調循環中不斷蒸發吸熱與冷凝放熱的工作介質（如 R-134a、R-410A）。'
+      },
+      {
+        cat: 'hvac',
+        catLabel: '2. 空調冰水系統',
+        en: 'Temperature',
+        ipa: '/ˈtɛmprətʃər/',
+        zh: '溫度',
+        desc: '衡量空氣、冰水或設備冷熱程度的指標，廠務常監控 °C 以確保製程與環境穩定。'
+      },
+      {
+        cat: 'hvac',
+        catLabel: '2. 空調冰水系統',
+        en: 'Humidity',
+        ipa: '/hjuːˈmɪdɪti/',
+        zh: '濕度',
+        desc: '空氣中水蒸氣的含量比例（%RH）；影響無塵室製程、靜電防護與人員舒適度。'
+      },
+
+      // 【3. 給排水及消防 (10)】
+      {
+        cat: 'water',
+        catLabel: '3. 給排水及消防',
+        en: 'Water supply',
+        ipa: '/ˈwɔːtər səˈplaɪ/',
+        zh: '給水',
+        desc: '將自來水或純水經由加壓泵與管路輸送至廠內各用水點、冷卻水塔與衛生設備。'
+      },
+      {
+        cat: 'water',
+        catLabel: '3. 給排水及消防',
+        en: 'Drainage',
+        ipa: '/ˈdreɪnɪdʒ/',
+        zh: '排水',
+        desc: '將冷凝水、雨水或一般使用後的廢水安全導引排出建築物的管路系統。'
+      },
+      {
+        cat: 'water',
+        catLabel: '3. 給排水及消防',
+        en: 'Wastewater',
+        ipa: '/ˈweɪstˌwɔːtər/',
+        zh: '廢水',
+        desc: '製程或作業後產生的含污染物水體，需經廢水處理系統符合放流標準後才能排放。'
+      },
+      {
+        cat: 'water',
+        catLabel: '3. 給排水及消防',
+        en: 'Sewage',
+        ipa: '/ˈsuːɪdʒ/',
+        zh: '污水',
+        desc: '來自廁所、廚房等生活設施的排泄物與生活污水，需導入污水處理設施或下水道。'
+      },
+      {
+        cat: 'water',
+        catLabel: '3. 給排水及消防',
+        en: 'Water pump',
+        ipa: '/ˈwɔːtər pʌmp/',
+        zh: '水泵',
+        desc: '提供揚程與流量的動力設備，用於加壓給水、循環冷卻水或抽排積水。'
+      },
+      {
+        cat: 'water',
+        catLabel: '3. 給排水及消防',
+        en: 'Fire pump',
+        ipa: '/faɪər pʌmp/',
+        zh: '消防泵',
+        desc: '火災時自動啟動，為消防栓與自動灑水系統提供高壓與大流量滅火用水的專用泵浦。'
+      },
+      {
+        cat: 'water',
+        catLabel: '3. 給排水及消防',
+        en: 'Fire alarm',
+        ipa: '/faɪər əˈlɑːrm/',
+        zh: '火警警報',
+        desc: '由偵煙、偵溫探測器與受信總機組成，偵測異常時發出聲光警報以利人員疏散與搶救。'
+      },
+      {
+        cat: 'water',
+        catLabel: '3. 給排水及消防',
+        en: 'Sprinkler system',
+        ipa: '/ˈsprɪŋklər ˈsɪstəm/',
+        zh: '自動灑水系統',
+        desc: '感溫灑水頭破裂時自動噴水滅火的固定式消防系統，能於火災初期有效控制火勢。'
+      },
+      {
+        cat: 'water',
+        catLabel: '3. 給排水及消防',
+        en: 'Fire extinguisher',
+        ipa: '/faɪər ɪkˈstɪŋɡwɪʃər/',
+        zh: '滅火器',
+        desc: '供現場人員初期滅火的手提式設備（常見 ABC 乾粉、CO2 二氧化碳滅火器）。'
+      },
+      {
+        cat: 'water',
+        catLabel: '3. 給排水及消防',
+        en: 'Water tank',
+        ipa: '/ˈwɔːtər tæŋk/',
+        zh: '水箱',
+        desc: '儲存民生用水、製程水或消防專用備用水的儲槽（如屋頂水箱、消防蓄水池）。'
+      },
+
+      // 【4. 廠務管理 (10)】
+      {
+        cat: 'mgmt',
+        catLabel: '4. 廠務管理',
+        en: 'Facility management',
+        ipa: '/fəˈsɪləti ˈmænɪdʒmənt/',
+        zh: '廠務管理',
+        desc: '統籌維護建築物、電力、空調、給排水、消防與公用系統安全穩定運作的管理工作。'
+      },
+      {
+        cat: 'mgmt',
+        catLabel: '4. 廠務管理',
+        en: 'Maintenance',
+        ipa: '/ˈmeɪntənəns/',
+        zh: '維護保養',
+        desc: '定期對設備進行清潔、潤滑、校正與耗材更換，以預防突發故障並延長壽命。'
+      },
+      {
+        cat: 'mgmt',
+        catLabel: '4. 廠務管理',
+        en: 'Inspection',
+        ipa: '/ɪnˈspɛkʃən/',
+        zh: '檢查',
+        desc: '透過巡檢、儀表抄表或法規安檢確認設備運轉狀態，及早發現異常徵兆。'
+      },
+      {
+        cat: 'mgmt',
+        catLabel: '4. 廠務管理',
+        en: 'Repair',
+        ipa: '/rɪˈpɛər/',
+        zh: '維修',
+        desc: '針對已發生故障或損壞的設備進行查修、更換零件並恢復其正常運轉功能。'
+      },
+      {
+        cat: 'mgmt',
+        catLabel: '4. 廠務管理',
+        en: 'Contractor',
+        ipa: '/ˈkɒntræktər/',
+        zh: '承包商',
+        desc: '依合約承攬廠內工程施工、年度保養或檢修作業的外部專業廠商。'
+      },
+      {
+        cat: 'mgmt',
+        catLabel: '4. 廠務管理',
+        en: 'Vendor',
+        ipa: '/ˈvɛndər/',
+        zh: '廠商',
+        desc: '提供設備、零組件、耗材或原廠技術支援的供應商與賣方。'
+      },
+      {
+        cat: 'mgmt',
+        catLabel: '4. 廠務管理',
+        en: 'Work order',
+        ipa: '/wɜːrk ˈɔːrdər/',
+        zh: '工作單',
+        desc: '記錄報修原因、派工內容、預計時程、使用料件與完工簽核的正式作業單據。'
+      },
+      {
+        cat: 'mgmt',
+        catLabel: '4. 廠務管理',
+        en: 'Maintenance schedule',
+        ipa: '/ˈmeɪntənəns ˈskɛdʒuːl/',
+        zh: '保養排程',
+        desc: '規劃各系統設備日、週、月、季、年度預防保養時間的計畫表。'
+      },
+      {
+        cat: 'mgmt',
+        catLabel: '4. 廠務管理',
+        en: 'Acceptance',
+        ipa: '/əkˈsɛptəns/',
+        zh: '驗收',
+        desc: '工程完工或設備到貨後，依規範測試確認功能與數量符合合約標準的簽認程序。'
+      },
+      {
+        cat: 'mgmt',
+        catLabel: '4. 廠務管理',
+        en: 'Equipment failure',
+        ipa: '/ɪˈkwɪpmənt ˈfeɪljər/',
+        zh: '設備故障',
+        desc: '機器或系統因零件老化、異常負載或外力因素導致無法正常運作的狀況。'
+      },
+
+      // 【5. 實用工作句型 (10)】
+      {
+        cat: 'sentence',
+        catLabel: '5. 實用工作句型',
+        en: 'The chiller is running normally.',
+        ipa: '/ðə ˈtʃɪlər ɪz ˈrʌnɪŋ ˈnɔːrməli/',
+        zh: '冰水主機運轉正常。',
+        desc: '巡檢回報或交接時，說明冰水主機各項壓力、溫度與電流皆在正常範圍內。',
+        isSentence: true
+      },
+      {
+        cat: 'sentence',
+        catLabel: '5. 實用工作句型',
+        en: 'The pump needs maintenance.',
+        ipa: '/ðə pʌmp niːdz ˈmeɪntənəns/',
+        zh: '泵浦需要保養。',
+        desc: '當泵浦出現異音、微漏水或軸承溫度偏高時，用於回報需安排檢修保養。',
+        isSentence: true
+      },
+      {
+        cat: 'sentence',
+        catLabel: '5. 實用工作句型',
+        en: 'The circuit breaker has tripped.',
+        ipa: '/ðə ˈsɜːrkɪt ˈbreɪkər hæz trɪpt/',
+        zh: '斷路器跳脫。',
+        desc: '發生局部停電或設備跳機時，通報斷路器已因過載、短路或漏電保護而自動切斷。',
+        isSentence: true
+      },
+      {
+        cat: 'sentence',
+        catLabel: '5. 實用工作句型',
+        en: 'The air conditioner is not working.',
+        ipa: '/ði ɛr kənˈdɪʃənər ɪz nɒt ˈwɜːrkɪŋ/',
+        zh: '空調無法運作。',
+        desc: '接到現場單位報修冷氣不冷、無法開機或無風時使用的基本通報句。',
+        isSentence: true
+      },
+      {
+        cat: 'sentence',
+        catLabel: '5. 實用工作句型',
+        en: 'We need to check the electrical system.',
+        ipa: '/wiː niːd tuː tʃɛk ði ɪˈlɛktrɪkəl ˈsɪstəm/',
+        zh: '我們需要檢查電力系統。',
+        desc: '發現跳電、電壓異常或設備頻繁跳機時，用於說明後續排查方向。',
+        isSentence: true
+      },
+      {
+        cat: 'sentence',
+        catLabel: '5. 實用工作句型',
+        en: 'Please contact the maintenance contractor.',
+        ipa: '/pliːz ˈkɒntækt ðə ˈmeɪntənəns ˈkɒntræktər/',
+        zh: '請聯絡維修廠商。',
+        desc: '廠內無法自行排除異常或需原廠保固處理時，指示同事通知外部承包商進廠。',
+        isSentence: true
+      },
+      {
+        cat: 'sentence',
+        catLabel: '5. 實用工作句型',
+        en: 'The repair work is completed.',
+        ipa: '/ðə rɪˈpɛər wɜːrk ɪz kəmˈpliːtɪd/',
+        zh: '維修工作已完成。',
+        desc: '現場查修結束、試車正常後，向主管或使用單位結案回報時使用。',
+        isSentence: true
+      },
+      {
+        cat: 'sentence',
+        catLabel: '5. 實用工作句型',
+        en: 'The equipment needs to be replaced.',
+        ipa: '/ði ɪˈkwɪpmənt niːdz tuː biː rɪˈpleɪst/',
+        zh: '設備需要更換。',
+        desc: '設備嚴重損壞、老化無維修效益或停產無備品時，用於提出汰換建議。',
+        isSentence: true
+      },
+      {
+        cat: 'sentence',
+        catLabel: '5. 實用工作句型',
+        en: 'The inspection is scheduled for tomorrow.',
+        ipa: '/ði ɪnˈspɛkʃən ɪz ˈskɛdʒuːld fɔːr təˈmɒroʊ/',
+        zh: '檢查安排在明天。',
+        desc: '向相關單位或承包商確認年度安檢、定期巡檢或複查的預定日期。',
+        isSentence: true
+      },
+      {
+        cat: 'sentence',
+        catLabel: '5. 實用工作句型',
+        en: 'The problem has been resolved.',
+        ipa: '/ðə ˈprɒbləm hæz bɪn rɪˈzɒlvd/',
+        zh: '問題已經解決。',
+        desc: '異常原因排除、系統恢復穩定供能後，最常用的正式結案回覆句型。',
+        isSentence: true
+      }
+    ];
+
+    // =========================================================================
+    // 2. 應用程式狀態與 DOM 參考
+    // =========================================================================
+    const state = {
+      activeCategory: 'all',
+      viewMode: 'card',
+      speechRate: 0.95,
+      filteredItems: [...VOCAB_DATA],
+      currentIndex: 0,
+      isFlipped: false
+    };
+
+    const el = {
+      browserTip: document.getElementById('browserTip'),
+      closeTipBtn: document.getElementById('closeTipBtn'),
+      categoryTabs: document.getElementById('categoryTabs'),
+      rateBtns: document.querySelectorAll('[data-rate]'),
+      modeCardBtn: document.getElementById('modeCardBtn'),
+      modeListBtn: document.getElementById('modeListBtn'),
+      flashcardView: document.getElementById('flashcardView'),
+      listView: document.getElementById('listView'),
+      progressLabel: document.getElementById('progressLabel'),
+      progressText: document.getElementById('progressText'),
+      progressFill: document.getElementById('progressFill'),
+      cardScene: document.getElementById('cardScene'),
+      frontCategory: document.getElementById('frontCategory'),
+      backCategory: document.getElementById('backCategory'),
+      frontEn: document.getElementById('frontEn'),
+      frontIpa: document.getElementById('frontIpa'),
+      frontZh: document.getElementById('frontZh'),
+      backEn: document.getElementById('backEn'),
+      backZh: document.getElementById('backZh'),
+      backDesc: document.getElementById('backDesc'),
+      frontSpeakBtn: document.getElementById('frontSpeakBtn'),
+      backSpeakBtn: document.getElementById('backSpeakBtn'),
+      prevBtn: document.getElementById('prevBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+      listCountText: document.getElementById('listCountText'),
+      listGrid: document.getElementById('listGrid'),
+      toast: document.getElementById('toast'),
+      fallbackAudio: document.getElementById('fallbackAudio')
+    };
+
+    // =========================================================================
+    // 3. 輕量提示與雙層手機發音引擎
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2200);
+    }
+
+    function setButtonState(btn, mode) {
+      document.querySelectorAll('.speak-btn').forEach(b => {
+        b.classList.remove('speaking', 'loading');
+        const label = b.querySelector('.btn-label');
+        if (label) label.textContent = '朗讀';
+      });
+      if (!btn || mode === 'idle') return;
+      btn.classList.add(mode);
+      const label = btn.querySelector('.btn-label');
+      if (label) {
+        label.textContent = mode === 'loading' ? '載入中...' : '播放中...';
+      }
+    }
+
+    function stopAllAudio() {
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+      try {
+        el.fallbackAudio.pause();
+        el.fallbackAudio.currentTime = 0;
+      } catch (e) {}
+      setButtonState(null, 'idle');
+    }
+
+    // 備援方案：使用線上 TTS 音訊端點 + <audio> 播放
+    function playFallbackAudio(text, triggerBtn) {
+      const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-US&q=${encodeURIComponent(text)}`;
+      setButtonState(triggerBtn, 'loading');
+
+      el.fallbackAudio.onplaying = () => setButtonState(triggerBtn, 'speaking');
+      el.fallbackAudio.onended = () => setButtonState(null, 'idle');
+      el.fallbackAudio.onerror = () => {
+        setButtonState(null, 'idle');
+        showToast('無法播放語音，請確認網路或改用 Safari / Chrome 開啟');
+      };
+
+      el.fallbackAudio.src = url;
+      el.fallbackAudio.playbackRate = state.speechRate;
+      const playPromise = el.fallbackAudio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          setButtonState(null, 'idle');
+          showToast('請再點一次「朗讀」按鈕以啟動手機音訊');
+        });
+      }
+    }
+
+    // 主要發音函式：Web Speech API 優先，絕不因 getVoices() 為空而阻擋
+    function speakText(text, triggerBtn = null) {
+      stopAllAudio();
+
+      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+        playFallbackAudio(text, triggerBtn);
+        return;
+      }
+
+      try {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = state.speechRate;
+        utterance.pitch = 1.0;
+
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        if (voices && voices.length > 0) {
+          const enVoice = voices.find(v => v.lang === 'en-US') ||
+                          voices.find(v => /^en(-|_)/i.test(v.lang));
+          if (enVoice) utterance.voice = enVoice;
+        }
+
+        let fallbackTriggered = false;
+        const triggerFallback = () => {
+          if (fallbackTriggered) return;
+          fallbackTriggered = true;
+          playFallbackAudio(text, triggerBtn);
+        };
+
+        utterance.onstart = () => setButtonState(triggerBtn, 'speaking');
+        utterance.onend = () => setButtonState(null, 'idle');
+        utterance.onerror = () => triggerFallback();
+
+        setButtonState(triggerBtn, 'speaking');
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        playFallbackAudio(text, triggerBtn);
+      }
+    }
+
+    // 預先暖機 voiceschanged，讓手機瀏覽器提前載入語音清單
+    if ('speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.getVoices();
+        if (typeof window.speechSynthesis.addEventListener === 'function') {
+          window.speechSynthesis.addEventListener('voiceschanged', () => {
+            window.speechSynthesis.getVoices();
+          });
+        } else {
+          window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. 畫面渲染
+    // =========================================================================
+    function renderTabs() {
+      el.categoryTabs.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const count = cat.id === 'all'
+          ? VOCAB_DATA.length
+          : VOCAB_DATA.filter(item => item.cat === cat.id).length;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `tab-btn ${state.activeCategory === cat.id ? 'active' : ''}`;
+        btn.innerHTML = `${cat.label} <span class="tab-count">${count}</span>`;
+        btn.addEventListener('click', () => selectCategory(cat.id));
+        el.categoryTabs.appendChild(btn);
+      });
+    }
+
+    function renderFlashcard() {
+      const total = state.filteredItems.length;
+      if (total === 0) return;
+
+      const item = state.filteredItems[state.currentIndex];
+      const catInfo = CATEGORIES.find(c => c.id === state.activeCategory);
+
+      el.progressLabel.textContent = `目前分類：${catInfo ? catInfo.label : '全部'}`;
+      el.progressText.textContent = `${state.currentIndex + 1} / ${total}`;
+      el.progressFill.style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+
+      el.frontCategory.textContent = item.catLabel;
+      el.backCategory.textContent = item.catLabel;
+
+      el.frontEn.textContent = item.en;
+      el.frontEn.classList.toggle('is-sentence', Boolean(item.isSentence));
+      el.frontIpa.textContent = item.ipa;
+      el.frontZh.textContent = item.zh;
+
+      el.backEn.textContent = item.en;
+      el.backZh.textContent = item.zh;
+      el.backDesc.textContent = item.desc;
+
+      el.cardScene.classList.toggle('is-flipped', state.isFlipped);
+      el.prevBtn.disabled = total <= 1;
+      el.nextBtn.disabled = total <= 1;
+    }
+
+    function renderList() {
+      const total = state.filteredItems.length;
+      const catInfo = CATEGORIES.find(c => c.id === state.activeCategory);
+      el.listCountText.textContent = `${catInfo ? catInfo.label : '全部'}：共 ${total} 組`;
+
+      el.listGrid.innerHTML = '';
+      state.filteredItems.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'list-card';
+
+        const main = document.createElement('div');
+        main.className = 'list-card-main';
+
+        const header = document.createElement('div');
+        header.className = 'list-card-header';
+
+        const enSpan = document.createElement('span');
+        enSpan.className = 'list-en';
+        enSpan.textContent = item.en;
+        header.appendChild(enSpan);
+
+        const catTag = document.createElement('span');
+        catTag.className = 'list-cat-tag';
+        catTag.textContent = item.catLabel;
+        header.appendChild(catTag);
+
+        const ipaDiv = document.createElement('div');
+        ipaDiv.className = 'list-ipa';
+        ipaDiv.textContent = item.ipa;
+
+        const zhDiv = document.createElement('div');
+        zhDiv.className = 'list-zh';
+        zhDiv.textContent = item.zh;
+
+        const descDiv = document.createElement('div');
+        descDiv.className = 'list-desc';
+        descDiv.textContent = item.desc;
+
+        main.appendChild(header);
+        main.appendChild(ipaDiv);
+        main.appendChild(zhDiv);
+        main.appendChild(descDiv);
+
+        const speakBtn = document.createElement('button');
+        speakBtn.type = 'button';
+        speakBtn.className = 'speak-btn';
+        speakBtn.setAttribute('aria-label', `朗讀 ${item.en}`);
+        speakBtn.innerHTML = `
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          <span class="btn-label">朗讀</span>
+        `;
+        speakBtn.addEventListener('click', () => speakText(item.en, speakBtn));
+
+        card.appendChild(main);
+        card.appendChild(speakBtn);
+        el.listGrid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 5. 事件綁定
+    // =========================================================================
+    function selectCategory(catId) {
+      stopAllAudio();
+      state.activeCategory = catId;
+      state.filteredItems = catId === 'all'
+        ? [...VOCAB_DATA]
+        : VOCAB_DATA.filter(item => item.cat === catId);
+      state.currentIndex = 0;
+      state.isFlipped = false;
+
+      renderTabs();
+      renderFlashcard();
+      renderList();
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      const isCard = mode === 'card';
+      el.modeCardBtn.classList.toggle('active', isCard);
+      el.modeListBtn.classList.toggle('active', !isCard);
+      el.flashcardView.classList.toggle('hidden', !isCard);
+      el.listView.classList.toggle('active', !isCard);
+    }
+
+    function flipCard() {
+      state.isFlipped = !state.isFlipped;
+      el.cardScene.classList.toggle('is-flipped', state.isFlipped);
+    }
+
+    function prevCard() {
+      const total = state.filteredItems.length;
+      if (total <= 1) return;
+      stopAllAudio();
+      state.isFlipped = false;
+      state.currentIndex = (state.currentIndex - 1 + total) % total;
+      renderFlashcard();
+    }
+
+    function nextCard() {
+      const total = state.filteredItems.length;
+      if (total <= 1) return;
+      stopAllAudio();
+      state.isFlipped = false;
+      state.currentIndex = (state.currentIndex + 1) % total;
+      renderFlashcard();
+    }
+
+    el.closeTipBtn.addEventListener('click', () => el.browserTip.classList.add('hidden'));
+
+    el.rateBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const rate = parseFloat(btn.dataset.rate);
+        state.speechRate = rate;
+        el.rateBtns.forEach(b => b.classList.toggle('active', b === btn));
+        showToast(`語速已切換為 ${rate}x`);
+      });
+    });
+
+    el.modeCardBtn.addEventListener('click', () => setViewMode('card'));
+    el.modeListBtn.addEventListener('click', () => setViewMode('list'));
+
+    el.cardScene.addEventListener('click', (e) => {
+      if (e.target.closest('.speak-btn')) return;
+      flipCard();
+    });
+
+    el.frontSpeakBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      speakText(state.filteredItems[state.currentIndex].en, el.frontSpeakBtn);
+    });
+
+    el.backSpeakBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      speakText(state.filteredItems[state.currentIndex].en, el.backSpeakBtn);
+    });
+
+    el.prevBtn.addEventListener('click', prevCard);
+    el.nextBtn.addEventListener('click', nextCard);
+
+    // 桌機鍵盤快捷鍵
+    document.addEventListener('keydown', (e) => {
+      if (state.viewMode !== 'card') return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipCard();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevCard();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextCard();
+      } else if (e.key.toLowerCase() === 'r') {
+        e.preventDefault();
+        const activeBtn = state.isFlipped ? el.backSpeakBtn : el.frontSpeakBtn;
+        speakText(state.filteredItems[state.currentIndex].en, activeBtn);
+      }
+    });
+
+    // 初始化
+    renderTabs();
+    renderFlashcard();
+    renderList();
+  </script>
+</body>
+</html>
